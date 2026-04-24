@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebas
 import { getFirestore, addDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDgxK8hfd9s_Y_oEAnTppVTsxn6W1zTLvY",
+  apiKey: "SUA_API_KEY",
   authDomain: "agenda-paciente.firebaseapp.com",
   projectId: "agenda-paciente",
   storageBucket: "agenda-paciente.firebasestorage.app",
@@ -44,8 +44,9 @@ async function listar() {
   const querySnapshot = await getDocs(collection(db, "pacientes"));
 
   querySnapshot.forEach((doc) => {
+    const dados = doc.data();
     const li = document.createElement("li");
-    li.textContent = ${doc.data().nome} | ${doc.data().feito} | ${doc.data().proximo};
+    li.textContent = `${dados.nome} | ${dados.feito} | ${dados.proximo}`;
     lista.appendChild(li);
   });
 }
